@@ -5,6 +5,7 @@ import { fetchProducts, fetchSettings } from '@/lib/api';
 import { getCategoryBySlug, productMatchesCategory } from '@/lib/categories';
 import { Header } from '@/components/Header';
 import { ProductGrid } from '@/components/ProductGrid';
+import { CategorySeoContent } from '@/components/CategorySeoContent';
 import { FounderWhatsAppBar } from '@/components/FounderWhatsAppBar';
 import { Footer } from '@/components/Footer';
 import { CartDrawer } from '@/components/CartDrawer';
@@ -112,6 +113,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               breadcrumb: category.label,
             }}
           />
+
+          <CategorySeoContent category={category} />
 
           <FounderWhatsAppBar settings={settings} />
         </main>
