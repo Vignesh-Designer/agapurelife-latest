@@ -47,21 +47,21 @@ export const Header: React.FC<HeaderProps> = ({ settings }) => {
 
           {/* Desktop Navigation: "Our Product", "Why Trust Us", "Purity Comparison", "Our Blog", "FAQ" - Admin Removed */}
           <nav className="hidden lg:flex items-center gap-7 text-xs font-bold uppercase tracking-wider text-gray-700">
-            <a href="#products" className="hover:text-[#99752D] transition-colors">
+            <Link href="/#products" className="hover:text-[#99752D] transition-colors">
               Our Product
-            </a>
-            <a href="#trust" className="hover:text-[#99752D] transition-colors">
+            </Link>
+            <Link href="/#trust" className="hover:text-[#99752D] transition-colors">
               Why Trust Us
-            </a>
-            <a href="#comparison" className="hover:text-[#99752D] transition-colors">
+            </Link>
+            <Link href="/#comparison" className="hover:text-[#99752D] transition-colors">
               Purity Comparison
-            </a>
-            <a href="#blog" className="hover:text-[#99752D] transition-colors">
+            </Link>
+            <Link href="/#blog" className="hover:text-[#99752D] transition-colors">
               Our Blog
-            </a>
-            <a href="#faq" className="hover:text-[#99752D] transition-colors">
+            </Link>
+            <Link href="/#faq" className="hover:text-[#99752D] transition-colors">
               FAQ
-            </a>
+            </Link>
           </nav>
 
           {/* Right Header Actions */}
@@ -120,41 +120,41 @@ export const Header: React.FC<HeaderProps> = ({ settings }) => {
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white border-b border-gray-200 px-4 pt-3 pb-6 space-y-4 animate-in slide-in-from-top duration-200 shadow-lg">
           <nav className="flex flex-col space-y-2.5 text-sm font-semibold tracking-wide text-gray-800">
-            <a
-              href="#products"
+            <Link
+              href="/#products"
               onClick={() => setMobileMenuOpen(false)}
               className="p-2.5 rounded-lg hover:bg-gray-100"
             >
               Our Product
-            </a>
-            <a
-              href="#trust"
+            </Link>
+            <Link
+              href="/#trust"
               onClick={() => setMobileMenuOpen(false)}
               className="p-2.5 rounded-lg hover:bg-gray-100"
             >
               Why Trust AgaPure
-            </a>
-            <a
-              href="#comparison"
+            </Link>
+            <Link
+              href="/#comparison"
               onClick={() => setMobileMenuOpen(false)}
               className="p-2.5 rounded-lg hover:bg-gray-100"
             >
               Purity Comparison Table
-            </a>
-            <a
-              href="#blog"
+            </Link>
+            <Link
+              href="/#blog"
               onClick={() => setMobileMenuOpen(false)}
               className="p-2.5 rounded-lg hover:bg-gray-100"
             >
               Our Blog
-            </a>
-            <a
-              href="#faq"
+            </Link>
+            <Link
+              href="/#faq"
               onClick={() => setMobileMenuOpen(false)}
               className="p-2.5 rounded-lg hover:bg-gray-100"
             >
               Frequently Asked Questions
-            </a>
+            </Link>
           </nav>
 
           <div className="pt-3 border-t border-gray-200 flex flex-col gap-2.5">

@@ -2,15 +2,18 @@
 
 import React from 'react';
 import { Product, SiteSettings, FaqItem } from '@/lib/types';
+import { CategoryDefinition } from '@/lib/categories';
 
 interface StructuredDataProps {
   products: Product[];
   settings: SiteSettings;
-  faqs: FaqItem[];
+  faqs?: FaqItem[];
+  category?: CategoryDefinition;
 }
 
-export const StructuredData: React.FC<StructuredDataProps> = ({ products, settings, faqs }) => {
+export const StructuredData: React.FC<StructuredDataProps> = ({ products, settings, faqs = [], category }) => {
   const siteUrl = 'https://agapurelife.com';
+  const pageUrl = category ? `${siteUrl}/category/${category.slug}` : siteUrl;
 
   // 1. WebSite Schema with Google Sitelinks SearchBox
   const websiteSchema = {
@@ -87,32 +90,49 @@ export const StructuredData: React.FC<StructuredDataProps> = ({ products, settin
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: siteUrl
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Cold Pressed Cooking Oils',
-        item: `${siteUrl}/#products`
-      }
-    ]
+    itemListElement: category
+      ? [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: siteUrl
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: category.label,
+            item: pageUrl
+          }
+        ]
+      : [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: siteUrl
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Cold Pressed Cooking Oils',
+            item: `${siteUrl}/#products`
+          }
+        ]
   };
 
   // 4. ItemList Schema for Product Catalog Carousel
   const itemListSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Our Signature Edible Oils',
-    description: 'Farm-fresh 100% traditional wood-pressed and cold-pressed edible cooking oils',
+    name: category ? category.h2 : 'Our Signature Edible Oils',
+    description: category
+      ? category.seoDescription
+      : 'Farm-fresh 100% traditional wood-pressed and cold-pressed edible cooking oils',
     itemListElement: products.map((prod, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
-      url: `${siteUrl}/#products`,
+      url: category ? pageUrl : `${siteUrl}/#products`,
       name: prod.name
     }))
   };
@@ -139,7 +159,7 @@ export const StructuredData: React.FC<StructuredDataProps> = ({ products, settin
         priceValidUntil: '2028-12-31',
         itemCondition: 'https://schema.org/NewCondition',
         availability: prod.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-        url: `${siteUrl}/#products`,
+        url: category ? pageUrl : `${siteUrl}/#products`,
         seller: {
           '@type': 'Organization',
           name: 'Agápure Life'
@@ -229,10 +249,12 @@ export const StructuredData: React.FC<StructuredDataProps> = ({ products, settin
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
       ))}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      {faqs.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
     </>
   );
 };

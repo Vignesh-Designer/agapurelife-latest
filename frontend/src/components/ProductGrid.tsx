@@ -1,37 +1,50 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Product } from '@/lib/types';
+import { CATEGORIES, getCategoryHref, productMatchesCategory } from '@/lib/categories';
 import { ProductCard } from './ProductCard';
-import { Search, ChevronDown, Sparkles, X, RefreshCw } from 'lucide-react';
+import { Search, ChevronDown, Sparkles, X, RefreshCw, ChevronRight } from 'lucide-react';
+
+interface ProductGridHeading {
+  badge: string;
+  h2: string;
+  h1: string;
+  breadcrumb?: string;
+}
 
 interface ProductGridProps {
   products: Product[];
+  activeCategory?: string;
+  heading?: ProductGridHeading;
 }
 
-export const ProductGrid: React.FC<ProductGridProps> = ({ products }) => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+export const ProductGrid: React.FC<ProductGridProps> = ({
+  products,
+  activeCategory = 'All',
+  heading,
+}) => {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const selectedCategory = activeCategory;
 
   // 6 exact product categories requested by user
   const categoriesList = [
-    { label: 'Categories: All', value: 'All' },
-    { label: 'Refined Palm Oil', value: 'Refined Palm Oil' },
-    { label: 'Cold pressed Groundnut Oil', value: 'Cold pressed Groundnut Oil' },
-    { label: 'Cold pressed Sunflower Oil', value: 'Cold pressed Sunflower Oil' },
-    { label: 'Cold pressed Coconut Oil', value: 'Cold pressed Coconut Oil' },
-    { label: 'Cold pressed Sesame Oil', value: 'Cold pressed Sesame Oil' },
-    { label: 'Ghee', value: 'Ghee' }
+    { label: 'Categories: All', value: 'All', href: '/' },
+    ...CATEGORIES.map((cat) => ({
+      label: cat.label,
+      value: cat.value,
+      href: `/category/${cat.slug}`,
+    })),
   ];
 
   // Real-time filter by category and search query with ZERO RESTRICTION
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
       // Category matching
-      const matchesCategory =
-        selectedCategory === 'All' ||
-        p.category?.toLowerCase() === selectedCategory.toLowerCase() ||
-        p.name?.toLowerCase().includes(selectedCategory.toLowerCase());
+      const matchesCategory = productMatchesCategory(p, selectedCategory);
 
       // Search matching
       const q = searchQuery.trim().toLowerCase();
@@ -45,27 +58,51 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ products }) => {
     });
   }, [products, selectedCategory, searchQuery]);
 
-  const handleClearFilters = () => {
-    setSelectedCategory('All');
+  const handleCategoryChange = (value: string) => {
     setSearchQuery('');
+    router.push(getCategoryHref(value));
   };
+
+  const handleClearFilters = () => {
+    setSearchQuery('');
+    if (selectedCategory !== 'All') {
+      router.push('/');
+    }
+  };
+
+  const displayBadge = heading?.badge || 'Farm-Fresh Traditional Extraction';
+  const displayH2 = heading?.h2 || 'Our Signature Edible Oils';
+  const displayH1 =
+    heading?.h1 ||
+    '100% pure cold-pressed, wood-churned & unrefined cooking oils. Select your preferred pure oil, choose volume, and order via WhatsApp directly from mill.';
 
   return (
     <section id="products" className="py-14 sm:py-20 bg-[#FAF7F2] text-[#1A1A1A] relative scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        {/* Optional Breadcrumb on Dedicated Category Pages */}
+        {heading?.breadcrumb && (
+          <nav aria-label="Breadcrumb" className="mb-6 flex items-center justify-center gap-1.5 text-xs text-[#6B6357]">
+            <Link href="/" className="hover:text-[#143828] font-medium transition-colors">
+              Home
+            </Link>
+            <ChevronRight className="w-3.5 h-3.5 text-[#C5A059]" />
+            <span className="text-[#143828] font-semibold">{heading.breadcrumb}</span>
+          </nav>
+        )}
+
         {/* Section Header: H2 for Section Name (36px) and Single Primary H1 for Page SEO (16px) */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#143828] text-[#D4AF37] text-xs font-bold uppercase tracking-wider mb-2.5 shadow-xs">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Farm-Fresh Traditional Extraction</span>
+            <span>{displayBadge}</span>
           </div>
 
           <h2 className="text-[36px] font-extrabold text-[#0F281E] tracking-tight leading-tight">
-            Our Signature Edible Oils
+            {displayH2}
           </h2>
 
           <h1 className="mt-2.5 text-[16px] font-normal text-[#6B6357] max-w-2xl mx-auto leading-relaxed">
-            100% pure cold-pressed, wood-churned &amp; unrefined cooking oils. Select your preferred pure oil, choose volume, and order via WhatsApp directly from mill.
+            {displayH1}
           </h1>
         </div>
 
@@ -75,7 +112,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ products }) => {
           <div className="relative w-full sm:w-72">
             <select
               value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value)}
+              onChange={(e) => handleCategoryChange(e.target.value)}
               className="w-full appearance-none bg-[#FAF7F2] hover:bg-[#F4EFE6] border border-gray-200 text-gray-800 text-xs sm:text-sm font-semibold rounded-xl px-4 py-2.5 pr-10 focus:outline-none focus:border-[#C5A059] cursor-pointer transition-colors"
             >
               {categoriesList.map((cat) => (
@@ -119,7 +156,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ products }) => {
             {(selectedCategory !== 'All' || searchQuery) && (
               <button
                 onClick={handleClearFilters}
-                className="text-xs text-[#99752D] hover:text-[#143828] font-bold underline transition-colors flex items-center gap-1"
+                className="text-xs text-[#99752D] hover:text-[#143828] font-bold underline transition-colors flex items-center gap-1 cursor-pointer"
               >
                 <span>Reset to All</span>
                 <RefreshCw className="w-3 h-3" />
@@ -133,17 +170,12 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ products }) => {
               const count =
                 cat.value === 'All'
                   ? products.length
-                  : products.filter(
-                      (p) =>
-                        p.category?.toLowerCase() === cat.value.toLowerCase() ||
-                        p.name?.toLowerCase().includes(cat.value.toLowerCase())
-                    ).length;
+                  : products.filter((p) => productMatchesCategory(p, cat.value)).length;
 
               return (
-                <button
+                <Link
                   key={cat.value}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat.value)}
+                  href={cat.href}
                   className={`shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer shadow-xs ${
                     isSelected
                       ? 'bg-[#143828] text-[#F3E5AB] border-2 border-[#143828] shadow-md ring-2 ring-[#C5A059]/40'
@@ -160,7 +192,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ products }) => {
                   >
                     {count}
                   </span>
-                </button>
+                </Link>
               );
             })}
           </div>
@@ -177,13 +209,13 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ products }) => {
               )}
             </div>
             {selectedCategory !== 'All' && (
-              <button
-                onClick={() => setSelectedCategory('All')}
+              <Link
+                href="/"
                 className="inline-flex items-center gap-1 text-xs text-[#99752D] hover:text-[#143828] font-bold"
               >
                 <span>Clear filter</span>
                 <X className="w-3 h-3" />
-              </button>
+              </Link>
             )}
           </div>
         </div>
@@ -194,14 +226,16 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ products }) => {
             <Search className="w-10 h-10 text-gray-400 mx-auto" />
             <h3 className="text-lg font-bold text-gray-800">No matching oils found</h3>
             <p className="text-xs text-gray-500">
-              No products found matching &ldquo;{searchQuery}&rdquo;. Try another keyword or reset the category filter.
+              {searchQuery
+                ? `No products found matching “${searchQuery}”. Try another keyword or reset the category filter.`
+                : `Products in “${selectedCategory}” are currently being updated. Explore all available pure oils or contact us on WhatsApp.`}
             </p>
             <button
               onClick={handleClearFilters}
-              className="px-4 py-2 rounded-xl bg-[#143828] text-[#F3E5AB] text-xs font-bold inline-flex items-center gap-1.5 hover:bg-[#0F281E]"
+              className="px-4 py-2 rounded-xl bg-[#143828] text-[#F3E5AB] text-xs font-bold inline-flex items-center gap-1.5 hover:bg-[#0F281E] cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
-              <span>Reset Filters</span>
+              <span>View All Products</span>
             </button>
           </div>
         ) : (

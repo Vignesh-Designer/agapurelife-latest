@@ -2,7 +2,9 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { SiteSettings } from '@/lib/types';
+import { CATEGORIES } from '@/lib/categories';
 import { Phone, MapPin, MessageCircle, CheckCircle2, ArrowRight } from 'lucide-react';
 
 interface FooterProps {
@@ -21,15 +23,11 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
     }
   };
 
-  // 6 official categories requested by user
-  const categoriesList = [
-    { name: 'Refined Palm Oil', id: 'refined-palm-oil' },
-    { name: 'Cold pressed Groundnut Oil', id: 'cold-pressed-groundnut-oil' },
-    { name: 'Cold pressed Sunflower Oil', id: 'cold-pressed-sunflower-oil' },
-    { name: 'Cold pressed Coconut Oil', id: 'cold-pressed-coconut-oil' },
-    { name: 'Cold pressed Sesame Oil', id: 'cold-pressed-sesame-oil' },
-    { name: 'Ghee', id: 'pure-desi-ghee' }
-  ];
+  // 6 official categories linked to dedicated SEO category pages
+  const categoriesList = CATEGORIES.map((cat) => ({
+    name: cat.label,
+    slug: cat.slug,
+  }));
 
   return (
     <footer className="bg-[#0B0B0B] text-[#D5CEBF] border-t border-[#C5A059]/30 relative z-20">
@@ -84,14 +82,14 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
             </h4>
             <ul className="space-y-2.5 text-xs">
               {categoriesList.map((item) => (
-                <li key={item.id}>
-                  <a
-                    href="#products"
+                <li key={item.slug}>
+                  <Link
+                    href={`/category/${item.slug}`}
                     className="hover:text-[#D4AF37] transition-colors flex items-center gap-1.5"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059]" />
                     <span className="font-medium text-[#E5DFC9] hover:text-white">{item.name}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

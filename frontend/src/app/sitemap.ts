@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { CATEGORIES } from '@/lib/categories';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://agapurelife.com';
@@ -11,5 +12,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'daily',
       priority: 1.0,
     },
+    ...CATEGORIES.map((cat) => ({
+      url: `${baseUrl}/category/${cat.slug}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    })),
   ];
 }
