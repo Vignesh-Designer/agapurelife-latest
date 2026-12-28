@@ -14,26 +14,26 @@ export const TrustSection: React.FC<TrustSectionProps> = ({ settings }) => {
   const trustPillars = [
     {
       icon: Trees,
-      title: '100% Traditional Wood Pressing',
-      description: 'Pressed in authentic natural Vaagai wood chambers under 42°C. Fatty acids, enzymes, and delicate micronutrients remain 100% intact.',
+      title: 'Why Choose 100% Wood-Pressed Oils?',
+      description: 'AgaPureLife traditional wood-pressed oils are slowly churned in authentic Vaagai marachekku wood chambers below 42°C. Unlike refined oils stripped by high heat, our cold-pressed groundnut oil, virgin coconut oil, gingelly sesame oil, and sunflower oil stay completely unrefined and hexane-free. Every drop preserves natural aroma, antioxidants, heart-healthy MUFA, Vitamin E, and live enzymes for pure, daily Indian cooking.',
       footerTag: 'Sub-42°C Cold Extraction'
     },
     {
       icon: ShieldCheck,
-      title: 'Zero Adulteration Guarantee',
-      description: 'Every production batch undergoes third-party GC-MS testing to confirm zero presence of cheap palm oil, mineral oils, or synthetic fragrances.',
+      title: 'How Do We Ensure Zero Adulteration?',
+      description: 'Every AgaPureLife cold-pressed oil batch undergoes strict NABL-accredited GC-MS lab testing before bottling so you buy pure edible cooking oil in India with total confidence. We guarantee zero adulteration, no cheap palm oil blending, no mineral oil, no liquid paraffin, no hexane, and no synthetic colors or TBHQ preservatives. Each FSSAI-compliant batch protects your family with verified, unadulterated marachekku purity.',
       footerTag: 'Batch Purity Report & Lab Certified'
     },
     {
       icon: Award,
-      title: 'Direct Indian Farmer Sourcing',
-      description: 'Non-GMO native seeds procured directly from organic farmer cooperatives in Kerala, Gujarat, and Tamil Nadu. Fair remunerations paid.',
+      title: 'Where Do We Source Our Oil Seeds?',
+      description: 'We source sun-dried, non-GMO native seeds directly from trusted organic farmer cooperatives across Kerala, Gujarat, and Tamil Nadu without middlemen. From Saurashtra peanuts for cold-pressed groundnut oil to farm-fresh wet coconuts for virgin coconut oil and black sesame for traditional gingelly oil, growers earn fair pay for every fresh harvest. Direct farm-to-kitchen sourcing ensures authentic taste and peak nutrition.',
       footerTag: 'Fair Trade & Fair Remuneration'
     },
     {
       icon: GlassWater,
-      title: 'Dark Amber Glass Packing',
-      description: 'Maximum protection against single-use plastics & UV photo-oxidation. Heavy amber glass preserves original freshness and aroma up to 12 months.',
+      title: 'Why Pack Oils in Dark Amber Glass?',
+      description: 'Unrefined cold-pressed cooking oils lose delicate nutrients and rich natural flavor when exposed to sunlight or heat inside thin plastic containers. AgaPureLife packs virgin coconut oil, groundnut oil, and wood-pressed sesame oil in heavy, non-leaching, BPA-free dark amber glass bottles that block harmful UV rays and prevent photo-oxidation. This eco-friendly glass packaging locks in fresh aroma and purity for 12 months.',
       footerTag: 'Non-Leaching UV Protection Glass'
     }
   ];
